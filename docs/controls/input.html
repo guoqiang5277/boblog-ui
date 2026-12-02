@@ -224,6 +224,127 @@
         </div>
     </div>
 
+    <!-- 文件选择框 -->
+    <div class="boblog-doc-section">
+        <h2 id="文件选择框">文件选择框 (.boblog-input-file)</h2>
+
+        <!-- 规范说明：与 input-file.scss 实际变量值对应 -->
+        <div class="boblog-doc-spec">
+            <ul>
+                <li>隐藏原生文件框，自绘中文「选择文件」按钮 + 文件名，不受浏览器界面语言影响</li>
+                <li>容器使用 label，点击按钮或文件名均可打开文件选择</li>
+                <li><strong>选择文件按钮</strong> (.boblog-input-file-btn): 与 .boblog-btn-outline.boblog-btn-sm 一致，边框 1px solid #0D6EAA (--boblog-blue)，文字 #0D6EAA，背景透明，内边距 4px 10px，字号 12px，无圆角</li>
+                <li><strong>文件名</strong> (.boblog-input-file-name): 左间距 8px，文字 #1A1A1A (--boblog-text)，过长省略；单选显示文件名，多选显示「已选择 N 个文件」，未选显示初始文字</li>
+                <li><strong>Hover 状态</strong>: 按钮背景 #E8F0F7 (--boblog-blue-pale)</li>
+                <li><strong>已选择状态</strong> (.boblog-input-file-selected，由 JS 自动添加): 按钮边框与文字、文件名均为 #3C8C30 (--boblog-success)，按钮 Hover 背景 --boblog-success-bg，与 .boblog-btn-outline-success 一致</li>
+                <li><strong>Disabled 状态</strong>: 按钮边框 #D9D9D9 (--boblog-disabled-border)，文字 #888888 (--boblog-text-muted)，光标 not-allowed</li>
+                <li>文件名显示依赖 boblog-ui.js</li>
+            </ul>
+        </div>
+
+        <!-- 预览/关键源码/完整源码 Tab -->
+        <div class="boblog-tabs">
+            <div class="boblog-tabs-bar">
+                <button class="boblog-tabs-btn active">预览</button>
+                <button class="boblog-tabs-btn">关键源码</button>
+                <button class="boblog-tabs-btn">完整源码</button>
+            </div>
+            <div class="boblog-tabs-panel active">
+                <div class="boblog-doc-demo">
+                    <div class="boblog-doc-demo-row">
+                        <label class="boblog-input-file">
+                            <input type="file" class="boblog-input-file-input">
+                            <span class="boblog-input-file-btn">选择文件</span>
+                            <span class="boblog-input-file-name">未选择文件</span>
+                        </label>
+                    </div>
+                    <div class="boblog-doc-demo-row">
+                        <label class="boblog-input-file">
+                            <input type="file" class="boblog-input-file-input" accept="image/*" multiple>
+                            <span class="boblog-input-file-btn">选择图片</span>
+                            <span class="boblog-input-file-name">可多选，支持 PNG / JPG</span>
+                        </label>
+                    </div>
+                    <div class="boblog-doc-demo-row">
+                        <label class="boblog-input-file">
+                            <input type="file" class="boblog-input-file-input" disabled>
+                            <span class="boblog-input-file-btn">选择文件</span>
+                            <span class="boblog-input-file-name">禁用状态</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="boblog-tabs-panel">
+                <div class="boblog-codeblock">
+                    <pre><code class="language-html">&lt;!-- 默认状态 --&gt;
+&lt;label class="boblog-input-file"&gt;
+    &lt;input type="file" class="boblog-input-file-input"&gt;
+    &lt;span class="boblog-input-file-btn"&gt;选择文件&lt;/span&gt;
+    &lt;span class="boblog-input-file-name"&gt;未选择文件&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- 多选图片 --&gt;
+&lt;label class="boblog-input-file"&gt;
+    &lt;input type="file" class="boblog-input-file-input" accept="image/*" multiple&gt;
+    &lt;span class="boblog-input-file-btn"&gt;选择图片&lt;/span&gt;
+    &lt;span class="boblog-input-file-name"&gt;可多选，支持 PNG / JPG&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- 禁用状态 --&gt;
+&lt;label class="boblog-input-file"&gt;
+    &lt;input type="file" class="boblog-input-file-input" disabled&gt;
+    &lt;span class="boblog-input-file-btn"&gt;选择文件&lt;/span&gt;
+    &lt;span class="boblog-input-file-name"&gt;禁用状态&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;script src="../boblog-ui.js"&gt;&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+            <div class="boblog-tabs-panel">
+                <div class="boblog-codeblock">
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;文件选择框示例&lt;/title&gt;
+    &lt;link rel="stylesheet" href="../boblog-ui.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- 默认状态 --&gt;
+&lt;label class="boblog-input-file"&gt;
+    &lt;input type="file" class="boblog-input-file-input"&gt;
+    &lt;span class="boblog-input-file-btn"&gt;选择文件&lt;/span&gt;
+    &lt;span class="boblog-input-file-name"&gt;未选择文件&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;!-- 多选图片 --&gt;
+&lt;label class="boblog-input-file"&gt;
+    &lt;input type="file" class="boblog-input-file-input" accept="image/*" multiple&gt;
+    &lt;span class="boblog-input-file-btn"&gt;选择图片&lt;/span&gt;
+    &lt;span class="boblog-input-file-name"&gt;可多选，支持 PNG / JPG&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;!-- 禁用状态 --&gt;
+&lt;label class="boblog-input-file"&gt;
+    &lt;input type="file" class="boblog-input-file-input" disabled&gt;
+    &lt;span class="boblog-input-file-btn"&gt;选择文件&lt;/span&gt;
+    &lt;span class="boblog-input-file-name"&gt;禁用状态&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;script src="../boblog-ui.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ====== 密码输入框 ====== -->
     <div class="boblog-doc-section">
         <h2 id="密码输入框">密码输入框 (.boblog-input-password)</h2>
@@ -372,6 +493,37 @@ BoblogUI.input.init();</code></pre>
 &lt;link rel="stylesheet" href="../boblog-ui.css"&gt;
 
 &lt;!-- JS（密码切换功能需要） --&gt;
+&lt;script src="../boblog-ui.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+    </div>
+
+    <!-- ====== 文件选择框 JavaScript API ====== -->
+    <div class="boblog-doc-section">
+        <h2 id="文件选择框API">文件选择框 - JavaScript API</h2>
+
+        <h3>1. 自动初始化</h3>
+        <p>引入 <code>boblog-ui.js</code> 后，选择文件时会自动把文件名写入 <code>.boblog-input-file-name</code>，并给容器加上 <code>.boblog-input-file-selected</code>（按钮与文件名变绿色）（事件委托在 document 上，动态插入的文件框同样生效）；表单重置后自动恢复初始文字，无需手动调用。</p>
+
+        <h3>2. 手动调用</h3>
+        <div class="boblog-codeblock">
+            <pre><code class="language-js">// 用代码清空文件框后，同步文件名显示
+var input = document.getElementById('myFile');
+input.value = '';
+BoblogUI.inputFile.update(input);
+
+// 同步指定容器内所有文件框
+BoblogUI.inputFile.init(document.getElementById('myForm'));
+
+// 同步整个页面
+BoblogUI.inputFile.init();</code></pre>
+        </div>
+
+        <h3>3. 引入方式</h3>
+        <div class="boblog-codeblock">
+            <pre><code class="language-html">&lt;!-- CSS --&gt;
+&lt;link rel="stylesheet" href="../boblog-ui.css"&gt;
+
+&lt;!-- JS（文件名显示需要） --&gt;
 &lt;script src="../boblog-ui.js"&gt;&lt;/script&gt;</code></pre>
         </div>
     </div>

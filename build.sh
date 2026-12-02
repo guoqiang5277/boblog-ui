@@ -96,7 +96,7 @@ fi
 
 # ==================================================
 # JS 构建
-# 合并顺序：prism（语法高亮引擎）→ codeblock → toc → tabs → input（密码切换）→ select → textarea → table → lunar（农历/节气）→ date-picker
+# 合并顺序：prism（语法高亮引擎）→ codeblock → toc → tabs → input（密码切换）→ input-file（文件名显示）→ select → textarea → table → lunar（农历/节气）→ date-picker
 # ==================================================
 JS_FILES=(
     "$SRC_DIR/vendor/prism/prism.min.js"
@@ -105,6 +105,7 @@ JS_FILES=(
     "$SRC_DIR/js/toc.js"
     "$SRC_DIR/js/tabs.js"
     "$SRC_DIR/js/input.js"
+    "$SRC_DIR/js/input-file.js"
     "$SRC_DIR/js/select.js"
     "$SRC_DIR/js/textarea.js"
     "$SRC_DIR/js/table.js"
